@@ -1,0 +1,49 @@
+let imgDiv = document.querySelector(".img-div");
+let fullscreen = document.querySelector(".fullscreen");
+let bar = document.querySelector("#bar");
+
+let arr = [
+  {
+    dp: "https://plus.unsplash.com/premium_photo-1667520043080-53dcca77e2aa?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+    story:
+      "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?q=80&w=720&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+  },
+  {
+    dp: "https://plus.unsplash.com/premium_photo-1707932495000-5748b915e4f2?q=80&w=735&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+    story:
+      "https://images.unsplash.com/photo-1617922001439-4a2e6562f328?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+  },
+  {
+    dp: "https://images.unsplash.com/photo-1536924430914-91f9e2041b83?q=80&w=688&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+    story:
+      "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8bW9kZWxzfGVufDB8fDB8fHww",
+  },
+];
+
+let container = "";
+arr.forEach((e, idx) => {
+  container += `<div class="img-container"> <img id="${idx}" src="${e.dp}" alt="#"> </div>`;
+});
+// put the divs inside container
+imgDiv.innerHTML = container;
+
+imgDiv.addEventListener("click", (e) => {
+  fullscreen.style.display = "block";
+  fullscreen.style.backgroundImage = `url(${arr[e.target.id].story})`;
+  let num = 30;
+  let count = 0;
+  let inv = setInterval(() => {
+    count++;
+    bar.style.width = `${count}%`; // animation happens here
+  }, num);
+  setTimeout(() => {
+    fullscreen.style.display = "none";
+    clearInterval(inv);
+  }, num * 100);
+});
+
+imgDiv.addEventListener("wheel", (e) => {
+  //   console.log("hi");
+  e.preventDefault();
+  imgDiv.scrollLeft += e.deltaY;
+});
